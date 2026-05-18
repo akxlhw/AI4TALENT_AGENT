@@ -1,0 +1,24 @@
+# AI4TALENTS-Agent-MVP: Hermes Agent API Server Configuration
+# Phase: 0 — Skeleton for HTTP API Server integration (Scheme A)
+#
+# This file documents the Hermes API Server endpoint and model settings
+# for the talent_discovery agent. The backend reads these values via
+# Pydantic Settings (env vars override this file).
+#
+# Prerequisites:
+#   1. Install Hermes Agent on Windows: https://hermes-agent.nousresearch.com/
+#   2. Run `hermes setup` to configure your LLM provider
+#   3. Enable API server in ~/.hermes/.env: API_SERVER_ENABLED=true
+  4. Start gateway: hermes gateway start
+
+hermes_api_server:
+  base_url: "http://localhost:8642"
+  # If Hermes API Server requires authentication, set via env var:
+  #   HERMES_API_KEY=your_key
+
+agent:
+  name: "talent_discovery"
+  description: "Discover technical talent from GitHub, OpenAlex, LinkedIn"
+
+# Phase 1+ tools will be registered as Hermes skills or called directly
+# from backend/app/tools/*.py via the hermes_caller bridge.
